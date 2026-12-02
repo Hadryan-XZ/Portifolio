@@ -1,0 +1,670 @@
+/* ==========================================================
+   componentes.css: estilo de cada parte do site
+   Ordem: cabeçalho, apresentação, seções, habilidades,
+   sobre mim, projetos, experiências, contato, rodapé.
+   ========================================================== */
+
+/* ----- Cabeçalho ----- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--placa);
+  border-bottom: 1px solid var(--trilha);
+}
+
+.cabecalho__interno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  min-height: 4rem;
+}
+
+.cabecalho__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--serigrafia);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cabecalho__marca:hover {
+  color: var(--ouro);
+}
+
+.cabecalho__icone {
+  color: var(--ouro);
+}
+
+.cabecalho__lista {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cabecalho__link {
+  display: block;
+  padding: 1.2rem 0.75rem 1rem;
+  border-bottom: 4px solid transparent;
+  color: var(--serigrafia-suave);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cabecalho__link:hover {
+  color: var(--serigrafia);
+}
+
+/* "active" é a classe que o NavLink coloca no link da página atual */
+.cabecalho__link.active {
+  border-bottom-color: var(--ouro);
+  color: var(--serigrafia);
+}
+
+/* ----- Apresentação (primeira tela) ----- */
+.apresentacao {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 8vw, 6.5rem);
+}
+
+.apresentacao__trilhas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* as trilhas somem aos poucos em direção ao texto */
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 85%);
+  mask-image: linear-gradient(to left, #000 30%, transparent 85%);
+}
+
+.trilha {
+  fill: none;
+  stroke: var(--trilha);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  /* pathLength="1" no SVG faz o tracejado valer 1 = o caminho todo */
+  stroke-dasharray: 1;
+  animation: desenhar 2.4s cubic-bezier(0.3, 0.7, 0.2, 1) var(--atraso, 0s) both;
+}
+
+.via {
+  fill: var(--placa);
+  stroke: var(--trilha);
+  stroke-width: 3;
+  animation: surgir 0.4s ease-out calc(var(--atraso, 0s) + 2s) both;
+}
+
+@keyframes desenhar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trilha,
+  .via {
+    animation: none;
+  }
+}
+
+.apresentacao__grade {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.apresentacao__nome {
+  font-size: clamp(2.6rem, 7vw, 4.75rem);
+  letter-spacing: -0.01em;
+}
+
+.apresentacao__papel {
+  margin-top: 1rem;
+  color: var(--ouro);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.apresentacao__resumo {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  color: var(--serigrafia-suave);
+}
+
+.apresentacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 52rem) {
+  .apresentacao__grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  /* no celular, as trilhas aparecem só na parte de baixo, longe do texto */
+  .apresentacao__trilhas {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 55%, #000 90%);
+    mask-image: linear-gradient(to bottom, transparent 55%, #000 90%);
+  }
+}
+
+/* ----- Foto em moldura de chip ----- */
+.chip {
+  position: relative;
+  isolation: isolate;
+  width: min(18rem, 72vw);
+  margin: 0.9rem;
+  padding: 0.75rem;
+  background: var(--placa-alta);
+  border: 2px solid var(--serigrafia-suave);
+}
+
+.chip__foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* marca do pino 1, como nos chips de verdade */
+.chip__marca {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--ouro);
+}
+
+/* os pinos dourados: listras desenhadas com gradiente, fora da moldura */
+.chip::before,
+.chip::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.chip::before {
+  inset: 1.5rem -0.9rem;
+  background:
+    repeating-linear-gradient(to bottom, var(--ouro) 0 0.55rem, transparent 0.55rem 1.3rem) left / 0.9rem 100%
+      no-repeat,
+    repeating-linear-gradient(to bottom, var(--ouro) 0 0.55rem, transparent 0.55rem 1.3rem) right / 0.9rem 100%
+      no-repeat;
+}
+
+.chip::after {
+  inset: -0.9rem 1.5rem;
+  background:
+    repeating-linear-gradient(to right, var(--ouro) 0 0.55rem, transparent 0.55rem 1.3rem) top / 100% 0.9rem
+      no-repeat,
+    repeating-linear-gradient(to right, var(--ouro) 0 0.55rem, transparent 0.55rem 1.3rem) bottom / 100% 0.9rem
+      no-repeat;
+}
+
+/* ----- Seções ----- */
+.secao {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.secao__titulo {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+}
+
+/* linha de trilha que termina em um círculo, separando as seções */
+.secao__titulo::after {
+  content: '';
+  flex: 1;
+  height: 12px;
+  background:
+    radial-gradient(circle at center, transparent 3.5px, var(--trilha) 4px 6px, transparent 6.5px) right / 12px
+      12px no-repeat,
+    linear-gradient(var(--trilha), var(--trilha)) left center / calc(100% - 10px) 2px no-repeat;
+}
+
+.secao__rodape {
+  margin-top: 2rem;
+}
+
+.pagina-topo {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.pagina-topo h1 {
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+}
+
+.pagina-topo p {
+  margin-top: 0.75rem;
+  color: var(--serigrafia-suave);
+}
+
+.pagina-erro {
+  padding-bottom: 5rem;
+}
+
+.pagina-erro .botao {
+  margin-top: 1.5rem;
+}
+
+/* ----- Habilidades ----- */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.aba {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--trilha);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--serigrafia);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aba:hover {
+  border-color: var(--serigrafia-suave);
+}
+
+.aba[aria-pressed='true'] {
+  border-color: var(--ouro);
+  background: var(--ouro);
+  color: var(--placa);
+}
+
+.habilidades__descricao {
+  margin-bottom: 1rem;
+  color: var(--serigrafia-suave);
+}
+
+/* "ficha técnica": uma linha tracejada por habilidade */
+.ficha {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--trilha);
+}
+
+.ficha__linha {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px dashed var(--trilha);
+}
+
+.ficha__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ficha__nota {
+  color: var(--serigrafia-suave);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* círculo cheio = uso no dia a dia; círculo vazio = estudando */
+.status::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--ouro);
+  border-radius: 50%;
+}
+
+.status--uso::before {
+  background: var(--ouro);
+}
+
+@media (max-width: 40rem) {
+  .ficha__linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+  }
+
+  .ficha__nota {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ----- Sobre mim ----- */
+.sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+}
+
+.sobre__texto p + p {
+  margin-top: 1rem;
+}
+
+.sobre__listas {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.sobre__listas h3 {
+  margin-bottom: 0.6rem;
+}
+
+.lista-marcada {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0 0 1rem;
+  border-left: 2px solid var(--trilha);
+  list-style: none;
+}
+
+@media (max-width: 52rem) {
+  .sobre {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----- Projetos ----- */
+.projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--placa-alta);
+  border: 1px solid var(--trilha);
+  border-radius: 2px;
+}
+
+.projeto__cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projeto__titulo {
+  font-size: 1.4rem;
+}
+
+.projeto__status {
+  color: var(--serigrafia-suave);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.projeto__tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--serigrafia-suave);
+  border-radius: 2px;
+  font-size: 0.875rem;
+}
+
+.projeto__alternar {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ouro);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.projeto__alternar:hover {
+  color: var(--ouro-claro);
+}
+
+/* setinha que gira quando o card abre */
+.projeto__alternar::after {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.65rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.projeto__alternar[aria-expanded='true']::after {
+  transform: translateY(0.1em) rotate(-135deg);
+}
+
+/* detalhes: a altura anima de 0 até o tamanho do conteúdo */
+.projeto__detalhes {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.projeto__detalhes--aberto {
+  grid-template-rows: 1fr;
+}
+
+.projeto__detalhes-conteudo {
+  overflow: hidden;
+  visibility: hidden; /* fechado: sai da ordem do teclado */
+  transition: visibility 0s linear 0.3s;
+}
+
+.projeto__detalhes--aberto .projeto__detalhes-conteudo {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.projeto__detalhes-conteudo .lista-marcada {
+  margin-top: 0.25rem;
+}
+
+.projeto__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projeto__alternar::after,
+  .projeto__detalhes,
+  .projeto__detalhes-conteudo {
+    transition: none;
+  }
+}
+
+/* ----- Experiências (linha do tempo) ----- */
+.linha-do-tempo {
+  margin-left: 0.5rem;
+  padding: 0;
+  border-left: 2px solid var(--trilha);
+  list-style: none;
+}
+
+.experiencia {
+  position: relative;
+  padding: 0 0 2rem 1.75rem;
+}
+
+.experiencia:last-child {
+  padding-bottom: 0;
+}
+
+.experiencia::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: -0.51rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--ouro);
+  border-radius: 50%;
+  background: var(--placa);
+}
+
+.experiencia__cargo {
+  font-size: 1.2rem;
+}
+
+.experiencia__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0.15rem 0 0.5rem;
+  color: var(--serigrafia-suave);
+}
+
+/* ----- Contato ----- */
+.contato {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 3rem;
+  padding-block: 2.5rem 5rem;
+}
+
+.contatos {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  padding: 0;
+  list-style: none;
+}
+
+.contatos li {
+  display: grid;
+}
+
+.contatos__rotulo {
+  color: var(--serigrafia-suave);
+  font-size: 0.9rem;
+}
+
+.contatos a {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 38rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--serigrafia-suave);
+  border-radius: 2px;
+  background: var(--placa-alta);
+  color: var(--serigrafia);
+}
+
+.campo textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.formulario .botao {
+  justify-self: start;
+}
+
+.formulario__retorno {
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--ouro);
+  background: var(--placa-alta);
+}
+
+@media (max-width: 52rem) {
+  .contato {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ----- Rodapé ----- */
+.rodape {
+  margin-top: 3rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--trilha);
+  color: var(--serigrafia-suave);
+  font-size: 0.95rem;
+}
+
+.rodape__interno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}

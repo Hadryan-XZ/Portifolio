@@ -1,0 +1,183 @@
+/* ==========================================================
+   base.css: variáveis, reset e elementos básicos
+
+   O visual se inspira em uma placa de circuito:
+   verde da máscara de solda, ouro dos contatos e o branco
+   da serigrafia (as letras impressas na placa).
+
+   Para trocar as cores do site inteiro, mude só as variáveis
+   do bloco :root abaixo.
+   ========================================================== */
+
+:root {
+  /* Cores */
+  --placa: #0e3a2f; /* fundo da página */
+  --placa-alta: #15493b; /* cards, campos e áreas em destaque */
+  --trilha: #2c6a56; /* linhas e bordas */
+  --serigrafia: #f2f1e8; /* texto principal */
+  --serigrafia-suave: #a9c1b3; /* texto secundário */
+  --ouro: #e6c569; /* destaque: botões, links e item ativo */
+  --ouro-claro: #f2d98a; /* destaque ao passar o mouse */
+
+  /* Fontes */
+  --fonte-titulo: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --fonte-texto: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+
+  /* Medidas */
+  --largura: 70rem;
+
+  color-scheme: dark;
+}
+
+/* ----- Reset ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--placa);
+  color: var(--serigrafia);
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* ----- Tipografia ----- */
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--ouro);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ouro-claro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ouro);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ----- Layout ----- */
+.container {
+  width: min(var(--largura), 100% - 2rem);
+  margin-inline: auto;
+}
+
+.pular-para-conteudo {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--ouro);
+  color: var(--placa);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pular-para-conteudo:focus {
+  top: 1rem;
+  color: var(--placa);
+}
+
+/* ----- Botões ----- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--ouro);
+  border-radius: 2px;
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.botao--primario {
+  background: var(--ouro);
+  color: var(--placa);
+}
+
+.botao--primario:hover {
+  background: var(--ouro-claro);
+  border-color: var(--ouro-claro);
+  color: var(--placa);
+}
+
+.botao--secundario {
+  background: transparent;
+  color: var(--ouro);
+}
+
+.botao--secundario:hover {
+  background: rgb(230 197 105 / 0.14);
+  color: var(--ouro-claro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition: none;
+  }
+}
