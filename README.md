@@ -55,8 +55,7 @@ src/
 | React Router (desafio extra) | `main.jsx`, `App.jsx`, `Header.jsx` (`NavLink`), `pages/` |
 | Estilização própria | `src/styles/` |
 
-## Para explicar o código na avaliação
-
+## Explicação do codigo
 - **Por que um arquivo `dados.js`?** Separa o conteúdo da interface. Os componentes só desenham o que recebem por props, então dá para mudar o texto sem mexer neles.
 - **Como a aba de habilidades funciona?** `useState` guarda o `id` da categoria ativa. Ao clicar em uma aba, `setCategoriaAtivaId` muda o estado, o React redesenha o componente e a lista mostra os itens da nova categoria.
 - **Por que cada card tem seu próprio estado?** O `useState` está dentro do `ProjetoCard`, então abrir um card não afeta os outros.
